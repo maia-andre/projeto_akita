@@ -1,0 +1,90 @@
+/* src/pages/DocumentList.css */
+
+.filter-card {
+  margin-bottom: 16px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.filter-actions { justify-content: flex-end; }
+
+.table-card { padding: 0; overflow: hidden; }
+
+.table-info {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: #f8f9fa;
+}
+
+.table-wrapper { overflow-x: auto; }
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.doc-table th {
+  background: #f8f9fa;
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+
+.doc-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.doc-table tr:hover td { background: #f8f9fa; }
+.doc-table tr:last-child td { border-bottom: none; }
+
+.col-numero { white-space: nowrap; font-size: 13px; }
+.col-secretaria { white-space: nowrap; font-size: 12px; color: var(--text-muted); }
+.col-objeto { max-width: 320px; }
+.col-valor { white-space: nowrap; font-size: 12px; }
+.col-versao { text-align: center; font-size: 12px; color: var(--text-muted); }
+.col-acoes { white-space: nowrap; }
+
+.tipo-tag {
+  background: #e3f2fd;
+  color: #1565c0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.empty-row {
+  text-align: center;
+  padding: 40px !important;
+  color: var(--text-muted);
+  font-style: italic;
+}

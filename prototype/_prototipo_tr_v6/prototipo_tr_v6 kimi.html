@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMC - Sistema Administrativo</title>
+    <link rel="stylesheet" href="prototipo_tr_v6 kimi.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="menu-toggle">☰</span>
+            <div class="logo"><div class="logo-icon">AD</div><span>ADMC</span></div>
+        </div>
+        <div class="header-right">
+            <span>🕐 23/02/2026 08:45:35</span>
+            <div class="user-info"><span>👤 771197 - ANDRE MAIA MARTINS</span><span>▼</span></div>
+            <span>🔒</span>
+        </div>
+    </header>
+
+    <nav class="sidebar">
+        <div class="nav-item">
+            <div class="nav-header active" onclick="showPage('dashboard')"><span class="nav-icon">🏠</span><span class="nav-text">Início</span></div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-header" onclick="toggleSubmenu('material')"><span class="nav-icon">📦</span><span class="nav-text">Material</span><span class="nav-arrow" id="arrow-material">▶</span></div>
+            <div class="submenu" id="submenu-material"><div class="submenu-item">Cadastro</div><div class="submenu-item">Consulta</div></div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-header" onclick="toggleSubmenu('compras')"><span class="nav-icon">🛒</span><span class="nav-text">Compras</span><span class="nav-arrow expanded" id="arrow-compras">▶</span></div>
+            <div class="submenu show" id="submenu-compras">
+                <div class="submenu-item" onclick="showPage('rc')">RC</div>
+                <div class="submenu-item active" onclick="showPage('tr')">TR</div>
+            </div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-header" onclick="toggleSubmenu('almoxarifado')"><span class="nav-icon">🏭</span><span class="nav-text">Almoxarifado</span><span class="nav-arrow" id="arrow-almoxarifado">▶</span></div>
+            <div class="submenu" id="submenu-almoxarifado"><div class="submenu-item">Entrada</div><div class="submenu-item">Saída</div></div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-header" onclick="toggleSubmenu('parametro')"><span class="nav-icon">⚙️</span><span class="nav-text">Parâmetro</span><span class="nav-arrow" id="arrow-parametro">▶</span></div>
+            <div class="submenu" id="submenu-parametro"><div class="submenu-item">Configurações</div></div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-header" onclick="toggleSubmenu('relatorios')"><span class="nav-icon">📊</span><span class="nav-text">Relatórios</span><span class="nav-arrow" id="arrow-relatorios">▶</span></div>
+            <div class="submenu" id="submenu-relatorios"><div class="submenu-item">Gestão</div></div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div id="page-dashboard" class="page-content">
+            <h1 class="page-title">RC's dos últimos 5 anos</h1>
+            <div class="filter-row" style="margin-bottom: 20px;">
+                <div class="filter-group">
+                    <label>Ano:</label>
+                    <select style="min-width: 100px;"><option>2026</option><option>2025</option><option>2024</option></select>
+                </div>
+                <div class="filter-group">
+                    <label>Secretaria:</label>
+                    <select style="min-width: 300px;"><option>020 - SECRETARIA DE GESTÃO ADMINISTRATIVA E FINANÇAS</option><option>010 - SECRETARIA DE GOVERNO</option></select>
+                </div>
+            </div>
+            <div class="dashboard-cards">
+                <div class="stat-card blue"><div class="stat-number">1.341</div><div class="stat-label">Emitidas</div></div>
+                <div class="stat-card cyan"><div class="stat-number">1.116</div><div class="stat-label">Atendidas</div></div>
+                <div class="stat-card teal"><div class="stat-number">43</div><div class="stat-label">Pendentes</div></div>
+                <div class="stat-card green"><div class="stat-number">180</div><div class="stat-label">Canceladas</div></div>
+                <div class="stat-card light-green"><div class="stat-number">2</div><div class="stat-label">Encerradas</div></div>
+            </div>
+            <div class="alert-box"><div class="alert-icon">i</div><div class="alert-content"><div class="alert-title">Você possui 2 TR(s) pendente(s) a ser(em) enviada(s) para análise.</div><div class="alert-link">Clique aqui</div></div></div>
+            <div class="alert-box"><div class="alert-icon">i</div><div class="alert-content"><div class="alert-title">Você possui 1 TR(s) a ser(em) analisado(s).</div><div class="alert-link">Clique aqui</div></div></div>
+            <div class="alert-box"><div class="alert-icon">i</div><div class="alert-content"><div class="alert-title">Você possui 3 TR(s) a ser(em) corrigido(s).</div><div class="alert-link">Clique aqui</div></div></div>
+        </div>
+
+        <div id="page-tr" class="page-content hidden">
+            <h1 class="page-title">P201 - Pesquisa de TR (Termo de Referência)</h1>
+            <div class="filter-section">
+                <div class="filter-row">
+                    <div class="filter-group"><label>Data Inicial:</label><input type="text" value="12/02/2026"></div>
+                    <div class="filter-group"><label>Data Final:</label><input type="text" value="13/02/2026"></div>
+                    <button class="btn btn-primary">Buscar</button>
+                    <button class="btn btn-secondary">Limpar</button>
+                    <button class="btn btn-success" onclick="showPage('tr-cadastro')">Incluir</button>
+                </div>
+                <div class="filter-row">
+                    <div class="filter-group"><label>Nº/Ano TR:</label><input type="text" style="width: 100px;"></div>
+                    <div class="filter-group"><label>Secretaria:</label><select style="min-width: 300px;"><option value="">Todas</option><option value="010-SG">010 - SECRETARIA DE GOVERNO</option><option value="020-SGAF">020 - SECRETARIA DE GESTÃO ADMINISTRATIVA E FINANÇAS</option></select></div>
+                </div>
+            </div>
+            <div class="info-text">Os dados da lista abaixo exibem apenas TR's cadastradas no período compreendido entre Data Inicial e Data Final ou apenas o Número e Ano da TR informada.</div>
+            <div class="table-container">
+                <div class="table-toolbar">
+                    <select><option>🔍</option></select>
+                    <input type="text" placeholder="Ir" style="width: 50px;">
+                    <select><option>1. Relatório Primário</option></select>
+                    <select><option>Ações ▼</option></select>
+                </div>
+                <table>
+                    <thead><tr><th></th><th>Nº TR</th><th>Ano TR</th><th>Data</th><th>Secretaria</th><th>Unid. Orçamentária</th><th>Status</th><th>Objeto</th><th>Valor Estimado</th><th>Incluído por</th><th>Ações</th></tr></thead>
+                    <tbody>
+                        <tr><td><span class="action-icon">🔍</span></td><td>245</td><td>2026</td><td>13/02/2026</td><td>010-SG</td><td>SG/DIVISAO DE EVENTOS OFICIAIS</td><td><span class="status-badge status-pendente">PENDENTE</span></td><td>CONTRATAÇÃO DE SERVIÇOS</td><td>R$ 15.000,00</td><td>620350-GLAUCIA REGINA</td><td><span class="action-icon" onclick="showPage('tr-cadastro')">✏️</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="page-tr-cadastro" class="page-content hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1 class="page-title" style="margin: 0; border: none;">P202 - Cadastro de TR</h1>
+                <div style="display: flex; gap: 10px;">
+                    <button id="btn-salvar-tr" class="btn btn-success" onclick="salvarTR()">
+                        <span>💾</span> Salvar
+                    </button>
+                    <button id="btn-enviar-analise" class="btn btn-warning hidden" onclick="enviarParaAnalise()">
+                        <span>📤</span> Enviar para Análise
+                    </button>
+                    <button id="btn-aprovar" class="btn btn-success hidden" onclick="aprovarTR()">
+                        <span>✓</span> Aprovar
+                    </button>
+                    <button id="btn-reprovar" class="btn btn-danger hidden" onclick="reprovarTR()">
+                        <span>✕</span> Reprovar
+                    </button>
+                    <button id="btn-gerar-pdf" class="btn btn-primary hidden" onclick="gerarPDF()">
+                        <span>📄</span> Gerar TR (PDF)
+                    </button>
+                    <button class="btn btn-secondary" style="color: #dc3545;" onclick="showPage('tr')">
+                        <span>✕</span> Cancelar
+                    </button>
+                </div>
+            </div>
+
+            <div id="msg-sucesso" class="success-message">
+                <strong>✓ TR salvo com sucesso!</strong> Número gerado: <span id="tr-numero-gerado"></span>/2026
+            </div>
+            <div id="msg-analise" class="success-message" style="background: #fff3cd; border-color: #ffeaa7; color: #856404;">
+                <strong>📤 TR em Análise!</strong> Como analista, marque os itens que necessitam correção e aprove ou reprove.
+            </div>
+            <div id="msg-aprovado" class="success-message" style="background: #d1ecf1; border-color: #bee5eb; color: #0c5460;">
+                <strong>✓ TR Aprovado!</strong> Documento liberado para uso.
+            </div>
+            <div id="msg-reprovado" class="error-message">
+                <strong>✕ TR Retornado para Correção!</strong> Verifique as considerações feitas pelo analista nos itens abaixo.
+            </div>
+
+            <div class="form-container">
+                <div class="form-info">Preencha os dados do Termo de Referência. Após salvar, o TR passará por fluxo de aprovação.</div>
+                
+                <div style="margin-bottom: 10px;">
+                    <a href="#" onclick="abrirHistorico(event)" style="font-size: 13px; color: #0078d4; text-decoration: underline; font-weight: bold;">🕐 Ver Histórico de Versões</a>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 0.5;">
+                            <label>TR Nº/Ano:</label>
+                            <input type="text" id="tr-numero" value="/2026" disabled>
+                        </div>
+                        <div class="form-group" style="flex: 0.5;">
+                            <label>Data:</label>
+                            <input type="text" id="tr-data" value="23/02/2026" disabled>
+                        </div>
+                        <div class="form-group" style="flex: 0.5;">
+                            <label>Status:</label>
+                            <input type="text" id="tr-status" value="EM ELABORAÇÃO" disabled style="font-weight: bold;">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><span class="required">*</span> Modelo de TR:</label>
+                            <select id="tr-modelo" class="tr-input" onchange="mudarModeloTR()">
+                                <option value="compra_direta">Compra Direta</option>
+                                <option value="licitacao">Licitação</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><span class="required">*</span> Secretaria:</label>
+                            <select id="tr-secretaria" class="tr-input">
+                                <option value="">Selecione...</option>
+                                <option value="010-SG">010 - SECRETARIA DE GOVERNO</option>
+                                <option value="020-SGAF">020 - SECRETARIA DE GESTÃO ADMINISTRATIVA E FINANÇAS</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><span class="required">*</span> Unid. Orçament.:</label>
+                            <div class="input-group">
+                                <input type="text" id="tr-unidade" class="tr-input" placeholder="Código da unidade">
+                                <button class="btn-search">🔍</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 0.5;">
+                            <label><span class="required">*</span> Valor Estimado:</label>
+                            <input type="text" id="tr-valor" class="tr-input" placeholder="R$ 0,00">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 2;">
+                            <label><span class="required">*</span> Objeto:</label>
+                            <textarea id="tr-objeto" class="tr-input" rows="3" placeholder="Descreva detalhadamente o objeto da contratação..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 2;">
+                            <label><span class="required">*</span> Justificativa:</label>
+                            <textarea id="tr-justificativa" class="tr-input" rows="3" placeholder="Justificativa da necessidade da contratação..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modelo-compra-direta" class="clausulas-menu">
+                <div class="clausulas-tabs">
+                    <button class="clausula-tab tab-cd active" onclick="showClausula('c1-cd', 'cd')">C1 - Do Objeto</button>
+                    <button class="clausula-tab tab-cd" onclick="showClausula('c2-cd', 'cd')">C2 - Justificativa</button>
+                    <button class="clausula-tab tab-cd" onclick="showClausula('c3-cd', 'cd')">C3 - Solução</button>
+                    <button class="clausula-tab tab-cd" onclick="showClausula('c4-cd', 'cd')">C4 - Vigência</button>
+                    <button class="clausula-tab tab-cd" onclick="showClausula('c5-cd', 'cd')">C5 - Execução</button>
+                    <button class="clausula-tab tab-cd" onclick="showClausula('c6-cd', 'cd')">C6 - Pagamento</button>
+                    <button class="clausula-tab tab-cd" onclick="showClausula('c7-cd', 'cd')">C7 - Seleção</button>
+                    <button class="clausula-tab tab-cd" onclick="showClausula('c8-cd', 'cd')">C8 - Valor</button>
+                    <button class="clausula-tab tab-cd" onclick="showClausula('c9-cd', 'cd')">C9 - Recursos</button>
+                </div>
+
+                <div id="clausula-c1-cd" class="clausula-content content-cd active">
+                    <div id="c1-cd-subitens">
+                        <div class="subitem-container" data-subitem="1.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">1.1</span> - Definição do Objeto</span></div>
+                            <div class="form-group" style="margin-bottom: 10px;"><textarea id="c1-1-1" rows="4" class="tr-input" placeholder="Descreva o serviço/produto..."></textarea></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+
+                        <div class="subitem-container" data-subitem="1.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">1.2</span> - Especificações Técnicas / Itens</span></div>
+                            <div class="item-list" id="lista-itens-cd">
+                                <div style="display: grid; grid-template-columns: 50px 100px 1fr 100px 100px 50px; gap: 10px; margin-bottom: 10px; font-weight: 600; color: #495057; font-size: 11px;">
+                                    <span>Item</span><span>Código</span><span>Descrição</span><span>Unid.</span><span>Qtde</span><span></span>
+                                </div>
+                                <div class="item-row">
+                                    <span>1</span><input type="text" class="item-codigo tr-input" placeholder="Código" style="width: 100%;"><input type="text" class="item-desc tr-input" placeholder="Descrição" style="width: 100%;"><select class="item-unid tr-input" style="width: 100%;"><option>SV</option><option>UN</option><option>KG</option></select><input type="number" class="item-qtde tr-input" placeholder="0" style="width: 100%;"><span class="remove-btn" onclick="removeItem(this)">🗑️</span>
+                                </div>
+                                <button class="add-item-btn" onclick="addItem(this)">+ Adicionar Item</button>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+
+                        <div class="subitem-container" data-subitem="1.3">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">1.3</span> - Caracterização do Bem/Serviço</span></div>
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 1;"><label>Tipo de Bem:</label><select class="tr-input"><option>Bem Comum</option><option>Bem de Luxo</option><option>Serviço Especializado</option></select></div>
+                                <div class="form-group" style="flex: 2;"><label>Fundamento Legal:</label><input type="text" class="tr-input" placeholder="Ex: Art. 6º, XIII da Lei 14.133/2021"></div>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c1-cd', '1')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c2-cd" class="clausula-content content-cd">
+                    <div id="c2-cd-subitens">
+                        <div class="subitem-container" data-subitem="2.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">2.1</span> - Necessidade da Contratação</span></div>
+                            <div class="form-group" style="margin-bottom: 10px;"><textarea rows="6" class="tr-input" placeholder="Descreva por que a contratação é necessária..."></textarea></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="2.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">2.2</span> - Vantagens da Modalidade Escolhida</span></div>
+                            <div class="form-group" style="margin-bottom: 10px;"><textarea rows="4" class="tr-input"></textarea></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c2-cd', '2')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c3-cd" class="clausula-content content-cd">
+                    <div id="c3-cd-subitens">
+                        <div class="subitem-container" data-subitem="3.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">3.1</span> - Solução como um Todo</span></div>
+                            <div class="form-group" style="margin-bottom: 10px;"><textarea rows="5" class="tr-input" placeholder="Descreva o serviço/produto completo..."></textarea></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+
+                        <div class="subitem-container" data-subitem="3.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">3.2</span> - Especificações Técnicas (Requisitos Mínimos)</span></div>
+                            <div class="item-list" id="lista-requisitos-cd">
+                                <div class="item-row" style="grid-template-columns: 50px 1fr 100px;">
+                                    <span>1</span><input type="text" class="req-desc tr-input" placeholder="Ex: Reservatório mínimo de 400gr" style="width: 100%;"><span class="remove-btn" onclick="removeItem(this)">🗑️</span>
+                                </div>
+                                <button class="add-item-btn" onclick="addRequisito(this)">+ Adicionar Requisito</button>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+
+                        <div class="subitem-container" data-subitem="3.3">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">3.3</span> - Manutenção</span></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Tipo de Manutenção:</label><select class="tr-input"><option>Preventiva e Corretiva</option><option>Apenas Preventiva</option></select></div>
+                                <div class="form-group"><label>Tempo de Resposta (horas):</label><input type="number" class="tr-input" placeholder="24"></div>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+
+                        <div class="subitem-container" data-subitem="3.4">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">3.4</span> - Insumos / Quantitativos</span></div>
+                            <div class="item-list" id="lista-insumos-cd">
+                                <div style="display: grid; grid-template-columns: 1fr 150px 100px 50px; gap: 10px; margin-bottom: 10px; font-weight: 600; color: #495057; font-size: 11px;">
+                                    <span>Item</span><span>Unidade</span><span>Quantidade</span><span></span>
+                                </div>
+                                <div class="item-row" style="grid-template-columns: 1fr 150px 100px 50px;">
+                                    <input type="text" class="insumo-desc tr-input" placeholder="Ex: Pacote de café" style="width: 100%;"><select class="insumo-unid tr-input" style="width: 100%;"><option>Pacote</option><option>KG</option><option>Unidade</option></select><input type="number" class="insumo-qtde tr-input" placeholder="0" style="width: 100%;"><span class="remove-btn" onclick="removeItem(this)">🗑️</span>
+                                </div>
+                                <button class="add-item-btn" onclick="addInsumo(this)">+ Adicionar Insumo</button>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+
+                        <div class="subitem-container" data-subitem="3.5">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">3.5</span> - Locais de Instalação/Execução</span></div>
+                            <div class="item-list" id="lista-locais-cd">
+                                <div class="item-row" style="grid-template-columns: 100px 1fr 50px;">
+                                    <input type="number" class="local-qtde tr-input" placeholder="Qtde" style="width: 100%;"><input type="text" class="local-desc tr-input" placeholder="Local de instalação" style="width: 100%;"><span class="remove-btn" onclick="removeItem(this)">🗑️</span>
+                                </div>
+                                <button class="add-item-btn" onclick="addLocal(this)">+ Adicionar Local</button>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c3-cd', '3')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c4-cd" class="clausula-content content-cd">
+                    <div id="c4-cd-subitens">
+                        <div class="subitem-container" data-subitem="4.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">4.1</span> - Prazo de Vigência</span></div>
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 0.5;"><label>Prazo (meses):</label><input type="number" class="tr-input" placeholder="6"></div>
+                                <div class="form-group" style="flex: 1;"><label>Contagem a partir de:</label><select class="tr-input"><option>Recebimento da Autorização de Fornecimento</option><option>Assinatura do Contrato</option></select></div>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="4.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">4.2</span> - Fundamento Legal</span></div>
+                            <div class="form-group"><input type="text" class="tr-input" value="Arts. 106 e 107 da Lei 14.133/2021"></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c4-cd', '4')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c5-cd" class="clausula-content content-cd">
+                    <div id="c5-cd-subitens">
+                        <div class="subitem-container" data-subitem="5.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">5.1</span> - Condições de Entrega</span></div>
+                            <div class="form-group" style="margin-bottom: 15px;"><label>Prazo para instalação/execução (dias):</label><input type="number" class="tr-input" placeholder="15"></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="5.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">5.2</span> - Local e Horário</span></div>
+                            <div class="form-group" style="margin-bottom: 15px;"><label>Endereço completo:</label><textarea rows="2" class="tr-input" placeholder="Rua, número, bairro..."></textarea></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="5.3">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">5.3</span> - Garantia</span></div>
+                            <div class="form-group"><label>Prazo de garantia (meses):</label><input type="number" class="tr-input" placeholder="6"></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c5-cd', '5')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c6-cd" class="clausula-content content-cd">
+                    <div id="c6-cd-subitens">
+                        <div class="subitem-container" data-subitem="6.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">6.1</span> - Critérios de Medição</span></div>
+                            <div class="form-group" style="margin-bottom: 15px;"><textarea rows="3" class="tr-input" placeholder="Descreva como será feita a medição..."></textarea></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="6.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">6.2</span> - Condições de Pagamento</span></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Prazo de pagamento (dias):</label><input type="number" class="tr-input" placeholder="30"></div>
+                                <div class="form-group"><label>Forma de pagamento:</label><select class="tr-input"><option>Crédito em conta corrente</option><option>Ordem bancária</option></select></div>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c6-cd', '6')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c7-cd" class="clausula-content content-cd">
+                    <div id="c7-cd-subitens">
+                        <div class="subitem-container" data-subitem="7.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">7.1</span> - Critério de Seleção</span></div>
+                            <div class="form-group" style="margin-bottom: 15px;"><select class="tr-input"><option>Dispensa de Licitação</option><option>Inexigibilidade</option></select></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="7.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">7.2</span> - Fundamento Legal</span></div>
+                            <div class="form-group"><input type="text" class="tr-input" placeholder="Ex: Art. 33 da Lei 14.133/2021"></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c7-cd', '7')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c8-cd" class="clausula-content content-cd">
+                    <div id="c8-cd-subitens">
+                        <div class="subitem-container" data-subitem="8.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">8.1</span> - Estimativa do Valor</span></div>
+                            <div class="form-group" style="margin-bottom: 15px;"><input type="text" class="tr-input" placeholder="R$ 0,00"></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="8.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">8.2</span> - Base de Cálculo</span></div>
+                            <div class="form-group"><select class="tr-input"><option>Conforme Art. 11, §4º da Lei 19.485/23</option><option>Pesquisa de preços</option></select></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c8-cd', '8')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c9-cd" class="clausula-content content-cd">
+                    <div id="c9-cd-subitens">
+                        <div class="subitem-container" data-subitem="9.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">9.1</span> - Dotação Orçamentária</span></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Recurso:</label><select class="tr-input"><option>Tesouro</option><option>Convênio</option></select></div>
+                                <div class="form-group" style="flex: 2;"><label>Dotação:</label><input type="text" class="tr-input" placeholder="Ex: 20.10.3..."></div>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="9.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">9.2</span> - Natureza da Despesa</span></div>
+                            <div class="form-group"><input type="text" class="tr-input" placeholder="Ex: Outros serviços de terceiros"></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c9-cd', '9')">+ Adicionar Subitem</button>
+                </div>
+            </div>
+
+            <div id="modelo-licitacao" class="clausulas-menu hidden">
+                <div class="clausulas-tabs">
+                    <button class="clausula-tab tab-lic active" onclick="showClausula('c1-lic', 'lic')">C1 - Objeto</button>
+                    <button class="clausula-tab tab-lic" onclick="showClausula('c2-lic', 'lic')">C2 - Justificativa</button>
+                    <button class="clausula-tab tab-lic" onclick="showClausula('c3-lic', 'lic')">C3 - Solução</button>
+                    <button class="clausula-tab tab-lic" onclick="showClausula('c4-lic', 'lic')">C4 - Vigência</button>
+                    <button class="clausula-tab tab-lic" onclick="showClausula('c5-lic', 'lic')">C5 - Execução</button>
+                    <button class="clausula-tab tab-lic" onclick="showClausula('c6-lic', 'lic')">C6 - Pagamento</button>
+                    <button class="clausula-tab tab-lic" onclick="showClausula('c7-lic', 'lic')">C7 - Seleção</button>
+                    <button class="clausula-tab tab-lic" onclick="showClausula('c8-lic', 'lic')">C8 - Estimativa</button>
+                    <button class="clausula-tab tab-lic" onclick="showClausula('c9-lic', 'lic')">C9 - Recursos</button>
+                </div>
+
+                <div id="clausula-c1-lic" class="clausula-content content-lic active">
+                    <div id="c1-lic-subitens">
+                        <div class="subitem-container" data-subitem="1.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">1.1</span> - Definição</span></div>
+                            <textarea rows="4" class="tr-input" placeholder="Indicação do objeto de forma precisa, suficiente e clara..."></textarea>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="1.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">1.2</span> - Detalhamento / Itens</span></div>
+                            <div class="item-list" id="lista-itens-lic">
+                                <div style="display: grid; grid-template-columns: 50px 100px 1fr 100px 100px 50px; gap: 10px; margin-bottom: 10px; font-weight: 600; color: #495057; font-size: 11px;">
+                                    <span>Item</span><span>Código</span><span>Descrição</span><span>Unid.</span><span>Qtde</span><span></span>
+                                </div>
+                                <div class="item-row">
+                                    <span>1</span><input type="text" class="item-codigo tr-input" placeholder="Código" style="width: 100%;"><input type="text" class="item-desc tr-input" placeholder="Descrição" style="width: 100%;"><select class="item-unid tr-input" style="width: 100%;"><option>SV</option><option>UN</option><option>KG</option></select><input type="number" class="item-qtde tr-input" placeholder="0" style="width: 100%;"><span class="remove-btn" onclick="removeItem(this)">🗑️</span>
+                                </div>
+                                <button class="add-item-btn" onclick="addItem(this)">+ Adicionar Item</button>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="1.3">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">1.3</span> - Utilização do Catálogo de Padronização / Categoria</span></div>
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 1;"><label>Classificação:</label><select class="tr-input"><option>Bem Comum</option><option>Bem de Luxo</option></select></div>
+                                <div class="form-group" style="flex: 2;"><label>Catálogo:</label><select class="tr-input"><option>Constam do catálogo do município</option><option>Órgão adotará catálogo próprio</option></select></div>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c1-lic', '1')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c2-lic" class="clausula-content content-lic">
+                    <div id="c2-lic-subitens">
+                        <div class="subitem-container" data-subitem="2.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">2.1</span> - Justificativa/Necessidade da Contratação</span></div>
+                            <textarea rows="6" class="tr-input" placeholder="Conforme materializada no relatório do ETP..."></textarea>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c2-lic', '2')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c3-lic" class="clausula-content content-lic">
+                    <div id="c3-lic-subitens">
+                        <div class="subitem-container" data-subitem="3.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">3.1</span> - Da garantia de proposta</span></div>
+                            <div class="form-group"><label>Percentual (não superior a 1%):</label><input type="text" class="tr-input" placeholder="Ex: 1%"></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="3.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">3.2</span> - Da exigência de amostra</span></div>
+                            <textarea rows="4" class="tr-input" placeholder="Descreva endereço, prazos e condições para entrega de amostras..."></textarea>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="3.3">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">3.3 a 3.5</span> - Catálogos, Marcas e Vedações</span></div>
+                            <textarea rows="3" class="tr-input" placeholder="Apresentação de catálogos/encartes, indicação de marcas ou vedação de uso..."></textarea>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="3.6">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">3.6 a 3.10</span> - Consórcio, Subcontratação e Garantia Contratual</span></div>
+                            <textarea rows="4" class="tr-input" placeholder="Condições de subcontratação, garantias (caução, fiança bancária, etc), consórcio e sustentabilidade..."></textarea>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c3-lic', '3')">+ Adicionar Subitem</button>
+                </div>
+                
+                <div id="clausula-c4-lic" class="clausula-content content-lic">
+                    <div id="c4-lic-subitens">
+                        <div class="subitem-container" data-subitem="4.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">4.1</span> - Prazo de Vigência e Acréscimos</span></div>
+                            <textarea rows="3" class="tr-input" placeholder="Vigência e prorrogação (Arts. 106 e 107) e acréscimos/supressões (Art. 125)..."></textarea>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c4-lic', '4')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c5-lic" class="clausula-content content-lic">
+                    <div id="c5-lic-subitens">
+                        <div class="subitem-container" data-subitem="5.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">5.1</span> - Condições de Entrega / Cronograma</span></div>
+                            <textarea rows="3" class="tr-input" placeholder="Entrega única ou parcelada, prazos e composições da parcela..."></textarea>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                        <div class="subitem-container" data-subitem="5.2">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">5.2 a 5.5</span> - Local, Recebimento, Garantia e Substituição</span></div>
+                            <textarea rows="4" class="tr-input" placeholder="Local e horário de entrega, condições de recebimento (Plano Básico de Fiscalização), manutenção corretiva e prazos para substituição em caso de defeito..."></textarea>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c5-lic', '5')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c6-lic" class="clausula-content content-lic">
+                    <div id="c6-lic-subitens">
+                        <div class="subitem-container" data-subitem="6.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">6.1 a 6.6</span> - Critérios de Medição e Pagamento</span></div>
+                            <textarea rows="5" class="tr-input" placeholder="Descreva os critérios de medição, regras para recebimento da Nota Fiscal, regularidade fiscal, forma de remessa e condições de pagamento (prazos de liquidação, retenções de IR)..."></textarea>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c6-lic', '6')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c7-lic" class="clausula-content content-lic">
+                    <div id="c7-lic-subitens">
+                        <div class="subitem-container" data-subitem="7.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">7.1 a 7.2</span> - Critérios de Seleção do Fornecedor</span></div>
+                            <div class="form-group" style="margin-bottom: 10px;"><select class="tr-input"><option>Pregão Eletrônico</option><option>Concorrência</option><option>Leilão</option><option>Diálogo Competitivo</option></select></div>
+                            <textarea rows="3" class="tr-input" placeholder="Requisitos de habilitação previstos no Edital..."></textarea>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c7-lic', '7')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c8-lic" class="clausula-content content-lic">
+                    <div id="c8-lic-subitens">
+                        <div class="subitem-container" data-subitem="8.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">8.1</span> - Da Estimativa do Valor da Contratação</span></div>
+                            <div class="form-group" style="margin-bottom: 10px;"><select class="tr-input"><option>Público - Valor Total Estimado R$</option><option>Caráter Sigiloso</option></select></div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c8-lic', '8')">+ Adicionar Subitem</button>
+                </div>
+
+                <div id="clausula-c9-lic" class="clausula-content content-lic">
+                    <div id="c9-lic-subitens">
+                        <div class="subitem-container" data-subitem="9.1">
+                            <div class="subitem-header"><span class="subclausula-title"><span class="subclausula-numero">9.1</span> - Dos Recursos Orçamentários</span></div>
+                            <div class="form-row">
+                                <div class="form-group"><label>Recurso:</label><select class="tr-input"><option>Tesouro</option><option>Convênio</option><option>Transferência</option><option>Extraorçamentários</option></select></div>
+                                <div class="form-group" style="flex: 2;"><label>Dotação / Natureza / Projeto:</label><input type="text" class="tr-input" placeholder="Ex: Dotação: ..., Natureza da Despesa: ..., Projeto/Atividade: ..."></div>
+                            </div>
+                            <div class="analise-container hidden"><label class="check-label"><input type="checkbox" class="check-consideracao" onchange="toggleConsideracao(this)"> ⚠️ Requer correção</label><textarea class="texto-consideracao hidden tr-input" rows="2"></textarea></div>
+                        </div>
+                    </div>
+                    <button class="add-subitem-btn" onclick="adicionarSubitem('c9-lic', '9')">+ Adicionar Subitem</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal-historico" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3>Histórico de Versões</h3>
+                <button class="close-modal" onclick="fecharHistorico()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul style="list-style: none; padding: 0; font-size: 13px;">
+                    <li style="padding: 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                        <span><strong>V1</strong> - Criação (Elaboração)</span>
+                        <span style="color: #666;">23/02/2026 08:30</span>
+                    </li>
+                    <li style="padding: 12px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                        <span><strong>V2</strong> - Enviado para Análise</span>
+                        <span style="color: #666;">23/02/2026 08:35</span>
+                    </li>
+                    <li style="padding: 12px; display: flex; justify-content: space-between; background: #f8f9fa;">
+                        <span><strong>V3</strong> - Atual (Correção)</span>
+                        <span style="color: #0078d4; font-weight: bold;">Agora</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="fecharHistorico()">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pdf-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Pré-visualização do TR</h3>
+                <button class="close-modal" onclick="closePDF()">&times;</button>
+            </div>
+            <div class="modal-body pdf-content" id="pdf-content"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePDF()">Fechar</button>
+                <button class="btn btn-success" onclick="downloadPDF()">⬇️ Baixar PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="prototipo_tr_v6 kimi.js"></script>
+</body>
+</html>

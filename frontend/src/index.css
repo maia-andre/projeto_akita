@@ -1,0 +1,115 @@
+/* src/index.css */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #0078d4;
+  --primary-dark: #005a9e;
+  --primary-darker: #003d6b;
+  --sidebar-bg: #003d6b;
+  --sidebar-submenu: #002a4a;
+  --accent: #00d4ff;
+
+  --status-rascunho-bg: #fff3cd;
+  --status-rascunho-text: #856404;
+  --status-enviado-bg: #cce5ff;
+  --status-enviado-text: #004085;
+  --status-aprovado-bg: #d4edda;
+  --status-aprovado-text: #155724;
+  --status-reprovado-bg: #f8d7da;
+  --status-reprovado-text: #721c24;
+  --status-correcao-bg: #d1ecf1;
+  --status-correcao-text: #0c5460;
+
+  --bg: #f5f5f5;
+  --white: #ffffff;
+  --border: #dee2e6;
+  --text: #333333;
+  --text-muted: #666666;
+
+  --header-height: 50px;
+  --sidebar-width: 250px;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+
+/* Botões */
+.btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.btn:hover { filter: brightness(0.9); }
+.btn:active { filter: brightness(0.8); }
+.btn-primary   { background: var(--primary); color: white; }
+.btn-secondary { background: #f0f0f0; color: #333; border: 1px solid #ddd; }
+.btn-success   { background: #28a745; color: white; }
+.btn-warning   { background: #ffc107; color: #212529; }
+.btn-danger    { background: #dc3545; color: white; }
+.btn-sm { padding: 5px 12px; font-size: 12px; }
+
+/* Inputs */
+.input {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0,120,212,0.15);
+}
+.input:disabled { background: #f5f5f5; color: #666; cursor: not-allowed; }
+
+/* Badges de status */
+.badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.badge-RASCUNHO       { background: var(--status-rascunho-bg);  color: var(--status-rascunho-text); }
+.badge-ENVIADO_ANALISE { background: var(--status-enviado-bg);   color: var(--status-enviado-text); }
+.badge-APROVADO       { background: var(--status-aprovado-bg);  color: var(--status-aprovado-text); }
+.badge-REPROVADO      { background: var(--status-reprovado-bg); color: var(--status-reprovado-text); }
+.badge-CORRECAO       { background: var(--status-correcao-bg);  color: var(--status-correcao-text); }
+
+/* Card genérico */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
